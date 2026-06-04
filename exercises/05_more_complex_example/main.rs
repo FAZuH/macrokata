@@ -15,6 +15,17 @@ impl Coordinate {
 ////////// DO NOT CHANGE ABOVE HERE /////////
 
 // TODO: Create `for_2d!` macro here.
+macro_rules! for_2d {
+    ($lvar:ident <$ltype:ty> in $liter:expr, $rvar:ident <$rtype:ty> in $riter:expr, $block:block) => {
+        for $lvar in $liter {
+            let $lvar: $ltype = $lvar;
+            for $rvar in $riter {
+                let $rvar: $rtype = $rvar;
+                $block
+            }
+        }
+    }
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 
