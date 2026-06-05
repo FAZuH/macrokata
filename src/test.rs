@@ -21,8 +21,7 @@ pub fn test(exercise: String) -> Result<(), Box<dyn Error>> {
         .output()
         .unwrap();
 
-    let stderr_is_empty = build_output.stderr.is_empty();
-    if !stderr_is_empty || !build_output.status.success() {
+    if !build_output.status.success() {
         println!("The following errors were encountered:");
         io::stderr().write_all(&build_output.stderr)?;
         return Err("Build failed".into());
