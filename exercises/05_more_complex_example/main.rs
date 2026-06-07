@@ -15,6 +15,18 @@ impl Coordinate {
 ////////// DO NOT CHANGE ABOVE HERE /////////
 
 // TODO: Create `for_2d!` macro here.
+macro_rules! for_2d {
+    ($x:ident <$xty:ty> in $xrange:expr, $y:ident <$yty:ty> in $yrange:expr, $block:block) => {
+        for $x in $xrange {
+            let $x: $xty = $x;
+            for $y in $yrange {
+                let $y: $yty = $y;
+                $block
+            }
+        }
+
+    };
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 

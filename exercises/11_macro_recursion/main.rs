@@ -1,4 +1,19 @@
 // TODO: Create the `curry!()` macro.
+macro_rules! curry {
+    // NOTE: solutions/main.rs got a cleaner solution. Check that one out
+    (($par:ident: $part:ty) => _, $block:block) => {
+        move |$par: $part| {
+            print_curried_argument($par);
+            $block
+        }
+    };
+    (($par:ident: $part:ty) => $($rest:tt)*) => {
+        move |$par: $part| {
+            print_curried_argument($par);
+            curry!($($rest)*)
+        }
+    };
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 

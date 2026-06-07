@@ -5,6 +5,14 @@ fn print_result(num: i32) {
 ////////// DO NOT CHANGE ABOVE HERE /////////
 
 // TODO: create `math!()` macro.
+macro_rules! math {
+    ($left:literal plus $right:literal) => {
+        $left + $right     
+    };
+    (square $n:expr) => {
+        $n * $n
+    }
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 
